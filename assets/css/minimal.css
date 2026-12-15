@@ -22,8 +22,8 @@
   --brand-soft: #edf5ea;     /* brand-soft (green-10): the only fill behind green text, hover fills */
   --green-20: #dbebd5;       /* green-20: text selection */
   --text-on-brand: #ffffff;  /* text-on-brand */
-  --link: #42863f;           /* links and green text: the Data Blog logo's green. 4.5:1 on white (brand #4c9c2e is 3.4:1) */
-  --link-strong: #356b32;    /* link hover */
+  --link: #40852a;           /* links and green text: the Data Blog logo's green. 4.56:1 on white (brand #4c9c2e is 3.4:1) */
+  --link-strong: #336a22;    /* link hover */
 
   /* Roles used below */
   --m-paper: var(--white);   /* page ground: white (test; was paper #F8F7F7) */
@@ -313,7 +313,7 @@ main .article { max-width: var(--m-text); margin: clamp(40px, 6vw, 72px) auto; p
 
 /* Links in post and page text: the logo green, underlined (the extra :not matches the theme's own link rule) */
 .article .content a:not(.button):not(.gb-button--brand):not(.tag), .blog-prose .content a:not(.button):not(.gb-button--brand):not(.tag) {
-  color: var(--link); text-decoration-color: rgba(66, 134, 63, .45);
+  color: var(--link); text-decoration-color: rgba(64, 133, 42, .45);
 }
 .article .content a:not(.button):not(.gb-button--brand):not(.tag):hover, .blog-prose .content a:not(.button):not(.gb-button--brand):not(.tag):hover {
   color: var(--link-strong); text-decoration-color: currentColor;
