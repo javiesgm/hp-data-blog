@@ -42,7 +42,7 @@ remote_theme: gbif/jekyll-hp-base-theme
 algae:
   rootLang: en
 
-  logo: /assets/images/datablog-logo.svg  # Logo in navbar, 40px high (set in _sass/_blog.scss)
+  logo: /assets/images/datablog-logo-2026.svg  # Data Blog logo (green #40852a), 38px high (assets/css/minimal.css)
 
   logoAndTitle: false
   latestPostLimit: 3
@@ -209,6 +209,7 @@ defaults:
 # --------------------------------------------------------------------------
 # GBIF Data Blog settings
 # --------------------------------------------------------------------------
+variant: minimal           # the blog's design: loads assets/css/minimal.css (_includes/head.html) and the minimal post cards (_layouts/archive.html)
 feed:
   path: index.xml          # keep the old Hugo RSS address so subscribers keep working
 excerpt_separator: "\n\n"  # first paragraph; a post can use <!--more--> instead (excerpt_separator in its front matter)
