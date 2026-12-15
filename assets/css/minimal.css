@@ -256,6 +256,25 @@ main .article { max-width: var(--m-text); margin: clamp(40px, 6vw, 72px) auto; p
 .code-header { background: transparent; border-bottom-color: var(--m-rule-soft); }
 .article .content table tbody tr:nth-child(even) { background-color: var(--paper); }
 .article .content table, .article .content .table { background: transparent; }
+/* Wide tables stay inside the reading column and scroll sideways instead of running into the
+   contents or off the page. Cells keep a readable minimum width, so words are not stacked one per line.
+   Only tables written in the post: code blocks also use a table (for line numbers) and are left alone. */
+.article .content > table, .blog-prose .content > table {
+  display: block; width: max-content; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  font-size: 14px; line-height: 1.5;
+  /* scroll shadows: a soft shade on the side that has more columns, gone once you reach that edge */
+  background:
+    linear-gradient(to right, var(--white) 30%, rgba(255,255,255,0)) 0 0 / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--white) 30%, rgba(255,255,255,0)) 100% 0 / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(35,31,32,.24), transparent) 0 0 / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(35,31,32,.24), transparent) 100% 0 / 14px 100% no-repeat scroll !important;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+/* zebra rows see-through, so the scroll shadow shows on them too */
+.article .content > table tbody tr:nth-child(even), .blog-prose .content > table tbody tr:nth-child(even) { background-color: rgba(35, 31, 32, .03); }
+.article .content > table th, .article .content > table td,
+.blog-prose .content > table th, .blog-prose .content > table td { min-width: 8.5em; vertical-align: top; }
+.article .content > table th:first-child, .article .content > table td:first-child { min-width: 6em; }
 
 /* ---------- Posts with a table of contents (toc: true) ----------
    The theme puts the text and the contents side by side in a 70rem box, which pushes the text left.
